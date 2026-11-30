@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ninja Heroes — New Era (Web)</title>
+<link rel="stylesheet" href="css/kit.css?v=2">
+<link rel="stylesheet" href="css/app.css?v=2">
+</head>
+<body>
+<div id="viewport">
+  <div id="app">
+
+    <!-- ================= LAYAR JUDUL ================= -->
+    <section id="screen-title" class="screen active">
+      <div class="title-bg"></div>
+      <div class="title-veil"></div>
+      <div class="title-inner">
+        <span class="title-kicker">Klien Android ke Web Lokal</span>
+        <h1 class="title-head">Ninja Heroes<span>New Era</span></h1>
+        <div class="title-rule"></div>
+        <p class="title-sub">Seluruh seni, rig karakter, ikon, peta, dan efek suara diambil dari berkas
+          klien resmi. Semua berjalan dari laptop, tanpa internet.</p>
+        <div class="title-actions">
+          <button id="btnEnter" class="art-btn primary"><span>Masuk ke Desa</span></button>
+          <button id="btnTitleReset" class="art-btn gray"><span>Hapus data</span></button>
+        </div>
+        <p class="title-foot">Fan port lokal. Tidak terhubung ke server resmi. · <a href="galeri.html" style="color:#e0b45c">Galeri 2.329 aset kloning</a></p>
+      </div>
+    </section>
+
+    <!-- ================= DESA ================= -->
+    <section id="screen-home" class="screen">
+      <canvas id="homeCv" width="1020" height="720"></canvas>
+
+      <div class="hud-top">
+        <div class="prof">
+          <div class="prof-pic">
+            <img id="profPic" src="assets/heads/mingren_h.png" alt="">
+            <span class="lv" id="hudLvl">1</span>
+          </div>
+          <div class="prof-data">
+            <div class="prof-name gt">Ninja Desa</div>
+            <div class="bar"><i id="hudXp" style="width:0%"></i></div>
+          </div>
+        </div>
+        <div class="res-row">
+          <div class="res"><img src="assets/ui/kit/iicon/gold.png" alt=""><span id="hudGold">0</span><i class="plus">+</i></div>
+          <div class="res"><img src="assets/ui/kit/iicon/coin.png" alt=""><span id="hudGems">0</span><i class="plus">+</i></div>
+          <div class="res"><img src="assets/ui/kit/iicon/force.png" alt=""><span id="hudPower">0</span></div>
+          <button id="btnMute" class="chip-btn">SFX</button>
+        </div>
+      </div>
+
+      <div class="stage-banner">
+        <img src="assets/ui/kit/iadventure/g_m_bg.png" alt="">
+        <span id="homeStage">Stage 1 · Desa Konoha</span>
+      </div>
+
+      <div class="quest-panel panel">
+        <h3>Misi Berjalan</h3>
+        <ul>
+          <li><b>Stage</b><span id="qStage">1</span></li>
+          <li><b>Hadiah</b><span id="qReward">0 gold</span></li>
+          <li><b>Idle</b><span id="qIdle">0 / menit</span></li>
+          <li><b>Ninja</b><span id="qTeam">0 / 3</span></li>
+        </ul>
+        <div class="act">
+          <button id="btnAdventure" class="art-btn primary" style="width:202px;height:46px"><span>Buka Peta Stage</span></button>
+        </div>
+      </div>
+
+      <nav class="rail">
+        <button class="rail-btn" data-rail="bag" title="Tas"><img src="assets/ui/kit/ibutton/h_beibao.png" alt=""><span>Tas</span></button>
+        <button class="rail-btn" data-rail="clan" title="Klan"><img src="assets/ui/kit/ibutton/h_juntuan.png" alt=""><span>Klan</span></button>
+        <button class="rail-btn" data-rail="event" title="Event"><img src="assets/ui/kit/ibutton/h_huodong.png" alt=""><span>Event</span></button>
+        <button class="rail-btn" data-rail="rank" title="Peringkat"><img src="assets/ui/kit/ibutton/paihangbang.png" alt=""><span>Peringkat</span></button>
+        <button class="rail-btn" data-rail="set" title="Setelan"><img src="assets/ui/kit/ibutton/h_shezhi.png" alt=""><span>Setelan</span></button>
+      </nav>
+
+      <nav class="dock">
+        <button class="dock-btn main" id="btnAdventure2" title="Petualangan"><img src="assets/ui/kit/ibutton/h_chucun.png" alt=""><span>Petualangan</span></button>
+        <button class="dock-btn" id="btnNinja" title="Daftar ninja"><img src="assets/ui/kit/ibutton/h_huoban.png" alt=""><span>Ninja</span></button>
+        <button class="dock-btn" id="btnTeam" title="Atur tim"><img src="assets/ui/kit/ibutton/h_paibing.png" alt=""><span>Tim</span></button>
+        <button class="dock-btn" id="btnRecruit" title="Rekrut ninja"><img src="assets/ui/kit/ibutton/h_shangdian.png" alt=""><span>Rekrut</span></button>
+        <button class="dock-btn" id="btnDaily" title="Hadiah harian"><img src="assets/ui/kit/ibutton/meirilingjiang.png" alt=""><span>Hadiah</span></button>
+      </nav>
+
+      <div class="idle-chip hidden" id="idleChip"></div>
+    </section>
+
+    <!-- ================= PETA STAGE ================= -->
+    <section id="screen-stages" class="screen">
+      <canvas id="stagesCv" width="1020" height="720"></canvas>
+
+      <div class="sub-top">
+        <button class="x-btn" id="btnStagesBack" title="Kembali"></button>
+        <div class="sub-title">
+          <b>Peta Petualangan</b>
+          <span id="stagesTheme">Desa Konoha</span>
+        </div>
+        <div class="res-row">
+          <div class="res"><img src="assets/ui/kit/iicon/gold.png" alt=""><span id="hudGold3">0</span></div>
+          <div class="res"><img src="assets/ui/kit/iicon/energy.png" alt=""><span id="stagesEnergy">5 / 5</span></div>
+        </div>
+      </div>
+
+      <div class="map" id="stageMap"></div>
+
+      <div class="map-foot">
+        <div class="power-plate">
+          <img src="assets/ui/kit/iicon/force.png" alt="">
+          <span id="mapPower">0</span>
+        </div>
+        <button class="art-btn primary" id="btnMapStart"><span>Mulai</span></button>
+        <button class="art-btn gray" id="btnMapPractice"><span>Latihan</span></button>
+      </div>
+    </section>
+
+    <!-- ================= DAFTAR NINJA ================= -->
+    <section id="screen-heroes" class="screen">
+      <canvas id="heroesCv" width="1020" height="720"></canvas>
+
+      <div class="sub-top">
+        <button class="x-btn" id="btnHeroesBack" title="Kembali"></button>
+        <div class="sub-title">
+          <b>Daftar Ninja</b>
+          <span id="heroesCount">0 / 0</span>
+        </div>
+        <div class="tabs" id="heroTabs">
+          <button class="tab on" data-tab="all">Semua</button>
+          <button class="tab" data-tab="owned">Dimiliki</button>
+          <button class="tab" data-tab="team">Tim</button>
+        </div>
+        <div class="res-row">
+          <div class="res"><img src="assets/ui/kit/iicon/gold.png" alt=""><span id="hudGold2">0</span></div>
+          <div class="res"><img src="assets/ui/kit/iicon/coin.png" alt=""><span id="hudGems2">0</span></div>
+        </div>
+      </div>
+
+      <div class="grid-wrap"><div class="hero-grid" id="heroGrid"></div></div>
+    </section>
+
+    <!-- ================= PERTARUNGAN ================= -->
+    <section id="screen-battle" class="screen">
+      <canvas id="battleCv" width="1020" height="720"></canvas>
+
+      <div class="bt-top">
+        <div class="bt-side hero" id="btSideHero">
+          <div class="bt-heads" id="btHeadsHero"></div>
+          <div class="bt-bar-row">
+            <div class="bt-hp"><i id="btHpHero" style="width:100%"></i><span id="btHpTextHero">0 / 0</span></div>
+          </div>
+          <div class="bt-name"><span class="plate">Tim Kamu</span></div>
+        </div>
+
+        <div class="vs-wrap">
+          <img src="assets/ui/kit/iicon/vs.png" alt="">
+          <span id="btStage">Stage 1</span>
+        </div>
+
+        <div class="bt-side foe" id="btSideFoe">
+          <div class="bt-heads" id="btHeadsFoe"></div>
+          <div class="bt-bar-row">
+            <div class="bt-hp"><i id="btHpFoe" style="width:100%"></i><span id="btHpTextFoe">0 / 0</span></div>
+          </div>
+          <div class="bt-name"><span class="plate" id="btFoeName">Musuh</span></div>
+        </div>
+      </div>
+
+      <div class="bt-foot">
+        <div class="combo">
+          <img src="assets/ui/kit/ichuzhan/zuheji.png" alt="">
+          <div>
+            <b id="btCombo">0%</b>
+            <div class="cbar"><i id="btComboFill" style="width:0%"></i></div>
+          </div>
+        </div>
+        <button class="chip-btn" id="btnSpeed">1x</button>
+        <button class="chip-btn" id="btnRetreat">Keluar</button>
+      </div>
+    </section>
+
+    <div id="modalRoot" class="hidden"></div>
+    <div id="toastRoot"></div>
+    <div id="loader"><div class="loader-inner"><img src="assets/ui/kit/iicon/loading.png" width="110" alt=""><p id="loaderText">Memuat aset…</p><i id="loaderBar"></i></div></div>
+  </div>
+</div>
+
+<script src="js/data.js?v=2"></script>
+<script src="js/state.js?v=2"></script>
+<script src="js/skeleton.js?v=2"></script>
+<script src="js/assets.js?v=2"></script>
+<script src="js/battle.js?v=2"></script>
+<script src="js/ui.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+</body>
+</html>

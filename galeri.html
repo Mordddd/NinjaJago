@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Aset — Ninja Heroes New Era</title>
+<link rel="stylesheet" href="css/kit.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0a0710;
+    color: #f2e6d0;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding: 14px 20px;
+    background: linear-gradient(180deg, #241609, #140b05);
+    border-bottom: 1px solid rgba(243, 199, 77, .4);
+  }
+  h1 { margin: 0; font-size: 20px; color: #ffe6ae; }
+  .meta { font-size: 12.5px; color: #c8b492; }
+  .grow { flex: 1; }
+  input[type=search] {
+    height: 34px; width: 240px; padding: 0 12px;
+    border-radius: 17px; border: 1px solid rgba(243, 199, 77, .45);
+    background: rgba(0, 0, 0, .5); color: #ffeccb; font: inherit; font-size: 13px;
+  }
+  .tabbar { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 20px 0; }
+  .tab {
+    height: 30px; padding: 0 14px; border-radius: 15px;
+    border: 1px solid rgba(243, 199, 77, .35);
+    background: rgba(40, 24, 11, .9); color: #d9c6a4;
+    font: 700 12.5px/1 "Trebuchet MS", sans-serif; cursor: pointer;
+  }
+  .tab.on { background: linear-gradient(180deg, #ffe08a, #d4911a); color: #3d2308; border-color: #7b4708; }
+  .wrap { padding: 14px 20px 60px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 10px;
+  }
+  .cell {
+    position: relative;
+    border-radius: 8px;
+    background: #16101c;
+    border: 1px solid rgba(255, 255, 255, .07);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .cell .box {
+    height: 116px;
+    display: grid; place-items: center;
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.045) 75%),
+      linear-gradient(45deg, rgba(255,255,255,.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.045) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+  .cell img { max-width: 100%; max-height: 112px; object-fit: contain; }
+  .cell audio { width: 100%; height: 30px; margin: 6px 0; }
+  .cell .p {
+    padding: 4px 6px 6px;
+    font-size: 10.5px; line-height: 1.3; color: #bda98a;
+    word-break: break-all;
+  }
+  .cell .k { position: absolute; right: 4px; top: 4px; font-size: 9px; padding: 1px 5px; border-radius: 7px; background: rgba(0,0,0,.65); color: #ffd977; }
+  .note { margin: 8px 0 16px; font-size: 12.5px; color: #a8977a; }
+  .more {
+    margin: 18px auto 0; display: block; height: 38px; padding: 0 22px;
+    border-radius: 19px; border: 1px solid rgba(243,199,77,.5);
+    background: rgba(40,24,11,.9); color: #ffe9bc; font: 700 13px/1 "Trebuchet MS"; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Galeri Aset Kloning</h1>
+    <div class="meta" id="sum">Memuat indeks…</div>
+  </div>
+  <div class="grow"></div>
+  <input type="search" id="q" placeholder="Cari nama berkas…">
+  <a href="index.html" style="color:#ffd977;font-size:13px">Kembali ke game</a>
+</header>
+
+<div class="tabbar" id="tabs"></div>
+<div class="wrap">
+  <p class="note" style="color:#a8977a">Semua berkas di bawah ini disalin apa adanya dari <code>assets/</code> APK resmi
+    (UI, animasi DragonBones, layout CocosBuilder, dan suara). Klik gambar untuk membuka berkas aslinya.</p>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more">Muat lebih banyak</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = null, group = "semua", shown = 0, PAGE = 240, list = [];
+
+  var grid = document.getElementById("grid");
+  var more = document.getElementById("more");
+  var q = document.getElementById("q");
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  function renderTabs() {
+    var tabs = document.getElementById("tabs");
+    var items = [{ id: "semua", label: "Semua · " + fmt(DATA.total), n: DATA.total }];
+    Object.keys(DATA.groups).sort().forEach(function (g) {
+      items.push({ id: g, label: g + " · " + fmt(DATA.groups[g].files), n: DATA.groups[g].files });
+    });
+    tabs.innerHTML = items.map(function (i) {
+      return '<button class="tab' + (i.id === group ? " on" : "") + '" data-g="' + i.id + '">' + i.label + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(tabs.children, function (b) {
+      b.addEventListener("click", function () {
+        group = b.getAttribute("data-g");
+        renderTabs();
+        rebuild();
+      });
+    });
+  }
+
+  function rebuild() {
+    var term = (q.value || "").toLowerCase().trim();
+    list = DATA.files.filter(function (f) {
+      if (group !== "semua" && f.p.split("/")[0] !== group) return false;
+      if (term && f.p.toLowerCase().indexOf(term) < 0) return false;
+      return true;
+    });
+    grid.innerHTML = "";
+    shown = 0;
+    append();
+  }
+
+  function append() {
+    var slice = list.slice(shown, shown + PAGE);
+    if (!slice.length) { more.style.display = "none"; return; }
+    more.style.display = "block";
+    var frag = document.createDocumentFragment();
+    slice.forEach(function (f) {
+      var d = document.createElement("div");
+      d.className = "cell";
+      var src = "assets/raw/" + f.p;
+      var inner = "";
+      if (f.k === "img") inner = '<img loading="lazy" src="' + src + '" alt="">';
+      else if (f.k === "audio") inner = '<audio controls preload="none" src="' + src + '"></audio>';
+      else inner = '<span style="font-size:26px;opacity:.5">' + (f.p.split(".").pop().toUpperCase()) + "</span>";
+      d.innerHTML = '<span class="k">' + f.k + '</span><a class="box" href="' + src + '" target="_blank">' + inner + "</a>" +
+        '<div class="p">' + f.p + "</div>";
+      frag.appendChild(d);
+    });
+    grid.appendChild(frag);
+    shown += slice.length;
+    if (shown >= list.length) more.style.display = "none";
+  }
+
+  more.addEventListener("click", append);
+  var t = 0;
+  q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(rebuild, 220); });
+
+  fetch("data/assetindex.json").then(function (r) { return r.json(); }).then(function (d) {
+    DATA = d;
+    document.getElementById("sum").textContent = fmt(d.total) + " berkas · " +
+      (d.bytes / 1048576).toFixed(1) + " MB · " + Object.keys(d.groups).length + " kelompok";
+    renderTabs();
+    rebuild();
+  }).catch(function (e) {
+    document.getElementById("sum").textContent = "Gagal memuat indeks: " + e.message;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* Komponen UI yang memakai potongan gambar asli dari APK (assets/ui/kit). */
+
+:root {
+  --gold: #f3c74d;
+  --gold-deep: #c98a1e;
+  --cream: #fff4dc;
+  --ink: #241408;
+  --panel: linear-gradient(180deg, #4a2f1a, #2a1809);
+  --panel-edge: #d9a24a;
+  --ok: #6ede6a;
+  --bad: #ff6b45;
+}
+
+/* icon murni dari atlas, tanpa bingkai */
+.art {
+  display: block;
+  image-rendering: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* tombol berbasis gambar asli */
+.art-btn {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none no-repeat center/100% 100%;
+  cursor: pointer;
+  font: inherit;
+  color: var(--cream);
+  -webkit-tap-highlight-color: transparent;
+}
+.art-btn > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .55), 0 0 6px rgba(0, 0, 0, .5);
+}
+.art-btn:active { transform: translateY(1px) scale(.995); }
+.art-btn[disabled] { filter: grayscale(.7) brightness(.75); cursor: not-allowed; }
+
+.art-btn.primary { width: 218px; height: 58px; background-image: url("../assets/ui/kit/ibutton/btn_l_218x58.png"); }
+.art-btn.primary > span { font-size: 19px; }
+.art-btn.gray { width: 104px; height: 38px; background-image: url("../assets/ui/kit/ibutton/btn_huise.png"); }
+.art-btn.gray > span { font-size: 14px; color: #2b1a0c; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.art-btn.gold { width: 105px; height: 38px; background-image: url("../assets/ui/kit/ibutton/btn_huangse.png"); }
+.art-btn.gold > span { font-size: 14px; color: #43290c; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+.art-btn.white { width: 162px; height: 38px; background-image: url("../assets/ui/kit/ibutton/btn_b_162x38.png"); }
+.art-btn.white > span { font-size: 14px; color: #33200f; text-shadow: none; }
+.art-btn.orange { width: 104px; height: 38px; background-image: url("../assets/ui/kit/ibutton/btn_h_104x38.png"); }
+.art-btn.orange > span { font-size: 14px; }
+.art-btn.round { width: 92px; height: 92px; background-image: url("../assets/ui/kit/ibutton/btn_yuan_l.png"); }
+.art-btn.round > span { font-size: 15px; line-height: 1.1; text-align: center; }
+
+/* tombol X asli */
+.x-btn {
+  width: 54px; height: 54px;
+  border: 0; padding: 0; cursor: pointer;
+  background: url("../assets/ui/kit/ibutton/X.png") center/100% 100% no-repeat;
+}
+.x-btn:active { transform: scale(.96); }
+
+/* kapsul angka (gold / permata / kekuatan) */
+.res {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  min-width: 118px;
+  padding: 0 14px 0 6px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(72, 45, 24, .96), rgba(30, 17, 8, .96));
+  border: 1px solid rgba(243, 199, 77, .75);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, .35), 0 3px 8px rgba(0, 0, 0, .45);
+  color: var(--cream);
+  font: 700 15px/1 "Trebuchet MS", "Segoe UI", sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+.res img { width: 24px; height: 24px; }
+.res .plus {
+  width: 20px; height: 20px; margin-left: auto;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe08a, #d99616);
+  color: #4a2c06; font-size: 14px; font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+
+/* bar tipis (exp / hp) */
+.bar {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(12, 7, 4, .8);
+  border: 1px solid rgba(0, 0, 0, .65);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .8);
+  overflow: hidden;
+}
+.bar > i {
+  position: absolute; inset: 1px auto 1px 1px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ffe58a, #e0a12a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+  transition: width .35s ease;
+}
+
+/* piring nama */
+.plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(64, 41, 22, .95), rgba(26, 15, 7, .95));
+  border: 1px solid rgba(243, 199, 77, .55);
+  color: var(--cream);
+  font: 700 12.5px/1.2 "Trebuchet MS", sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+}
+
+/* bintang kualitas */
+.stars { display: inline-flex; gap: 1px; }
+.stars img { width: 13px; height: 13px; }
+
+/* bingkai kartu sesuai kualitas */
+.q-frame {
+  position: absolute;
+  inset: 0;
+  background: no-repeat center/100% 100%;
+  pointer-events: none;
+  border-radius: 10px;
+}
+.q-A { background-image: url("../assets/ui/kit/iicon/quality_item_A.png"); }
+.q-S { background-image: url("../assets/ui/kit/iicon/quality_item_S.png"); }
+.q-SS { background-image: url("../assets/ui/kit/iicon/quality_item_SS.png"); }
+.q-SSS { background-image: url("../assets/ui/kit/iicon/quality_item_SSS.png"); }
+
+/* panel gelap bergaya game */
+.panel {
+  position: relative;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(58, 36, 18, .96), rgba(24, 13, 6, .97));
+  border: 1px solid rgba(243, 199, 77, .45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 226, 165, .18);
+  color: var(--cream);
+}
+.panel > h3 {
+  margin: 0;
+  padding: 8px 12px 7px;
+  font: 700 14px/1.2 "Trebuchet MS", sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #ffdf9e;
+  border-bottom: 1px solid rgba(243, 199, 77, .28);
+  background: linear-gradient(180deg, rgba(120, 76, 30, .65), rgba(60, 36, 16, .1));
+  border-radius: 10px 10px 0 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+
+/* chip kecil di atas kanvas */
+.chip-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 1px solid rgba(243, 199, 77, .6);
+  background: linear-gradient(180deg, rgba(60, 38, 20, .94), rgba(24, 13, 6, .94));
+  color: var(--cream);
+  font: 700 14px/1 "Trebuchet MS", sans-serif;
+  text-shadow: 0 1px 2px #000;
+  cursor: pointer;
+}
+.chip-btn:active { transform: translateY(1px); }
+
+/* teks bergaya game */
+.gt {
+  color: #fff6e2;
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(70, 34, 8, .9), 0 0 8px rgba(0, 0, 0, .65);
+}
+.gold-text { color: #ffd977; }
